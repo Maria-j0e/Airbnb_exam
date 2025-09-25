@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airbnb Price Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Airbnb Price Predictor</h1>
+        <p class="subtitle">Enter listing details to get an estimated price range.</p>
+
+        <form action="{{ url_for('predict') }}" method="post">
+            <label for="number_of_reviews">Number of Reviews:</label>
+            <input type="number" name="number_of_reviews" placeholder="e.g. 25" step="1" required><br><br>
+
+            <label for="reviews_per_month">Reviews per Month:</label>
+            <input type="number" name="reviews_per_month" placeholder="e.g. 1.5" step="any" required><br><br>
+
+            <label for="beds">Number of Beds:</label>
+            <input type="number" name="beds" placeholder="e.g. 2" step="1" required><br><br>
+
+            <button type="submit" class="btn">Predict Price Range</button>
+        </form>
+
+        {% if prediction_text %}
+            <div class="result">
+                <h2>{{ prediction_text }}</h2>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
